@@ -54,9 +54,34 @@ nav.mobile{display:none}
  nav.mobile button.on{color:var(--acc)}
  section[data-view]{display:none}section[data-view].show{display:block}
 }
+
+/* wallet login */
+.wbtn{margin-left:auto;background:var(--acc);color:#000;border:0;border-radius:10px;padding:10px 14px;font-weight:900;cursor:pointer;font-size:14px;white-space:nowrap}
+.wbtn.connected{background:var(--panel2);color:var(--txt);border:1px solid var(--grn)}
+.hbal{margin-left:0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:60;display:none;place-items:center;padding:16px}
+.modal.open{display:grid}
+.mbox{background:var(--panel);border:1px solid var(--line);border-radius:18px;max-width:430px;width:100%;padding:22px;max-height:92vh;overflow:auto}
+.mbox h2{font-size:22px;margin-bottom:6px}.mbox p{color:var(--mut);font-size:14px;line-height:1.5}
+.wopt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:16px;margin-top:12px;cursor:pointer;font-size:16px}
+.wopt:hover{border-color:var(--acc)}
+.wopt .wic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:24px;flex:none}
+.wopt small{display:block;color:var(--mut);margin-top:2px;font-size:12px}
+.wopt .det{margin-left:auto;font-size:11px;font-weight:800;color:var(--grn)}
+.wopt .det.no{color:var(--mut)}
+.mclose{width:100%;background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:12px;margin-top:14px;cursor:pointer;font-weight:700}
+.wcard .whead{display:flex;align-items:center;gap:12px}
+.avatar{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;color:#fff;font-size:18px}
+.waddr{font-family:ui-monospace,monospace;font-size:13px;word-break:break-all;color:var(--mut)}
+.wbal{font-size:26px;font-weight:900;margin:8px 0 2px}
+.wrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.wrow button,.wrow a{flex:1;text-align:center;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:10px 6px;font-weight:800;font-size:13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.wrow button.danger{color:var(--red)}
+.safe{background:#0d2417;border:1px solid #14532d;color:#86efac;border-radius:10px;padding:10px;font-size:12px;line-height:1.5;margin-top:12px}
+@media(max-width:640px){.paper{display:none}.hbal small{display:none}.hbal b{font-size:13px}.wbtn{padding:9px 10px;font-size:13px}.logo{font-size:17px}}
 </style></head><body>
 <header><div class="logo">Wave<span>Trade</span></div><span class="paper">PAPER • NO REAL MONEY</span>
-<div class="hbal"><small>Portfolio Equity</small><b id="hEquity">$100,000.00</b></div></header>
+<button class="wbtn" id="connectBtn">🔐 Login / Connect Wallet</button><div class="hbal"><small>Paper Equity</small><b id="hEquity">$100,000.00</b></div></header>
 
 <div class="warn" style="margin-top:12px"><b>Paper trading only.</b> Virtual $100,000 — dili ni tinuod kwarta, walay deposit/withdrawal. Live crypto prices from Coinbase. Ang Sara impeachment contract kay simulated odds ra para practice, dili tinuod prediction market. Trading risky — practice una, ayaw gamit tuition money.</div>
 
@@ -110,6 +135,29 @@ nav.mobile{display:none}
 
  <!-- RIGHT: trade + portfolio -->
  <section data-view="portfolio" class="show">
+  <div class="card wcard" id="walletCard" style="margin-bottom:12px"><h3>👛 My Wallet / Login</h3>
+   <div id="walletOut">
+     <p style="color:var(--mut);font-size:14px;line-height:1.5">Login by connecting your <b style="color:var(--txt)">MetaMask</b> or <b style="color:var(--txt)">Phantom</b> wallet. Makita ra nimo imong address ug balance diri — paper trading gihapon, walay tinuod kwarta nga lihukon.</p>
+     <button class="bigbtn" id="connectBtn2" style="background:var(--acc);color:#000">🔐 Connect MetaMask / Phantom</button>
+   </div>
+   <div id="walletIn" style="display:none">
+     <div class="whead"><div class="avatar" id="wAvatar">W</div>
+       <div style="min-width:0"><b id="wName">Trader</b> <span class="paper" id="wType" style="display:inline-block">WALLET</span>
+       <div class="waddr" id="wAddr">—</div></div></div>
+     <div class="wbal" id="wBal">—</div>
+     <div style="color:var(--mut);font-size:13px" id="wNet">—</div>
+     <label>Display name (saved on this device)</label>
+     <div style="display:flex;gap:8px"><input id="wNameInput" placeholder="e.g. pampam" maxlength="24" style="flex:1">
+     <button class="reset" id="wNameSave">Save</button></div>
+     <div class="wrow">
+       <button id="wCopy">📋 Copy address</button>
+       <button id="wRefresh">↻ Refresh balance</button>
+       <a id="wExplorer" target="_blank" rel="noopener" href="#">Explorer ↗</a>
+       <button id="wDisconnect" class="danger">Disconnect</button>
+     </div>
+   </div>
+   <div class="safe">🔒 Safe: WaveTrade will <b>never</b> ask for your seed phrase / private key, and connecting sends <b>no transaction</b>. It only reads your public address + balance. Paper trades stay paper.</div>
+  </div>
   <div class="card"><h3>Trade</h3>
    <div class="tabs"><button class="buy on" id="tabBuy">BUY</button><button class="sell" id="tabSell">SELL</button></div>
    <label>Amount (USD paper)</label>
@@ -137,6 +185,22 @@ nav.mobile{display:none}
 <nav class="mobile">
  <button data-v="markets">Markets</button><button data-v="trade" class="on">Trade</button><button data-v="portfolio">Portfolio</button>
 </nav>
+
+<div class="modal" id="walletModal"><div class="mbox">
+ <h2>🔐 Login to WaveTrade</h2>
+ <p>Connect your wallet to login. Address + balance ra ang basahon — walay transaction, walay seed phrase pangayoon. Paper trading stays $100,000 virtual.</p>
+ <button class="wopt" id="optMetaMask"><span class="wic" style="background:#f6851b">🦊</span>
+   <span><b>MetaMask</b><small>Ethereum / EVM • shows ETH balance</small></span>
+   <span class="det" id="detMM">checking…</span></button>
+ <button class="wopt" id="optPhantom"><span class="wic" style="background:#ab9ff2">👻</span>
+   <span><b>Phantom</b><small>Solana • shows SOL balance</small></span>
+   <span class="det" id="detPH">checking…</span></button>
+ <button class="wopt" id="optPhantomEvm"><span class="wic" style="background:#4c3f8f">👻</span>
+   <span><b>Phantom (Ethereum)</b><small>Use Phantom's EVM account • ETH balance</small></span>
+   <span class="det" id="detPHE">checking…</span></button>
+ <p style="margin-top:14px;font-size:12px">On phone with no wallet browser? Tapping a wallet opens it in the MetaMask / Phantom app. Desktop: install the extension first, then refresh.</p>
+ <button class="mclose" id="walletClose">Cancel</button>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -320,4 +384,156 @@ addEventListener('resize',()=>{drawChart();
 renderAssets();renderTrade();renderPortfolio();
 loadPrices();loadCandles();loadNews();
 setInterval(loadPrices,15000);setInterval(loadCandles,60000);setInterval(loadNews,600000);
+
+/* ===== Wallet login: MetaMask (EVM) + Phantom (Solana / EVM) =====
+   Read-only: address + balance only. No transactions, no signing of
+   transfers, never asks seed phrase/private key. Paper trading unchanged. */
+let WALLET=JSON.parse(localStorage.getItem('wavetrade_wallet')||'null');
+const CHAINS={'0x1':['Ethereum Mainnet','ETH','https://etherscan.io/address/'],
+ '0x89':['Polygon','POL','https://polygonscan.com/address/'],
+ '0x38':['BNB Smart Chain','BNB','https://bscscan.com/address/'],
+ '0xa4b1':['Arbitrum One','ETH','https://arbiscan.io/address/'],
+ '0x2105':['Base','ETH','https://basescan.org/address/'],
+ '0xa':['Optimism','ETH','https://optimistic.etherscan.io/address/'],
+ '0xa86a':['Avalanche','AVAX','https://snowtrace.io/address/']};
+const shortAddr=a=>a.length>14?a.slice(0,6)+'…'+a.slice(-4):a;
+function evmProvider(preferPhantom){
+  const e=window.ethereum; if(!e)return null;
+  const list=e.providers&&e.providers.length?e.providers:[e];
+  if(preferPhantom)return list.find(p=>p.isPhantom)||null;
+  return list.find(p=>p.isMetaMask&&!p.isPhantom)||list.find(p=>p.isMetaMask)||list[0];
+}
+function solProvider(){
+  if(window.phantom&&window.phantom.solana)return window.phantom.solana;
+  if(window.solana&&(window.solana.isPhantom||window.solana.connect))return window.solana;
+  return null;
+}
+function saveWallet(){WALLET?localStorage.setItem('wavetrade_wallet',JSON.stringify(WALLET))
+  :localStorage.removeItem('wavetrade_wallet');renderWallet()}
+function renderWallet(){
+  const btn=$('connectBtn');
+  if(!WALLET){$('walletOut').style.display='block';$('walletIn').style.display='none';
+    btn.textContent='🔐 Login / Connect Wallet';btn.classList.remove('connected');return}
+  $('walletOut').style.display='none';$('walletIn').style.display='block';
+  btn.textContent='🟢 '+shortAddr(WALLET.address);btn.classList.add('connected');
+  $('wName').textContent=WALLET.name||'Trader';
+  $('wNameInput').value=WALLET.name||'';
+  $('wType').textContent=WALLET.type;
+  $('wAddr').textContent=WALLET.address;
+  $('wBal').textContent=WALLET.balanceText||'Loading balance…';
+  $('wNet').textContent=WALLET.network||'';
+  $('wExplorer').href=WALLET.explorer||'#';
+  const hue=[...WALLET.address].reduce((a,c)=>a+c.charCodeAt(0),0)%360;
+  $('wAvatar').style.background=`hsl(${hue} 70% 45%)`;
+  $('wAvatar').textContent=(WALLET.name||'W')[0].toUpperCase();
+}
+async function evmBalance(provider,addr,chainId){
+  const hex=await provider.request({method:'eth_getBalance',params:[addr,'latest']});
+  const wei=BigInt(hex),whole=wei/10n**18n,frac=(wei%10n**18n).toString().padStart(18,'0').slice(0,6);
+  const info=CHAINS[chainId]||['EVM chain '+parseInt(chainId,16),'ETH','https://etherscan.io/address/'];
+  return{balanceText:`${whole}.${frac} ${info[1]}`,network:info[0]+' • native balance (read-only)',
+    explorer:info[2]+addr};
+}
+async function connectEVM(preferPhantom){
+  const provider=evmProvider(preferPhantom);
+  if(!provider){
+    // mobile: open this page inside the wallet app browser
+    const here=location.href.replace(/^https?:\/\//,'');
+    location.href=preferPhantom
+      ?'https://phantom.app/ul/browse/'+encodeURIComponent(location.href)+'?ref='+encodeURIComponent(location.origin)
+      :'https://metamask.app.link/dapp/'+here;
+    return;
+  }
+  const accounts=await provider.request({method:'eth_requestAccounts'});
+  if(!accounts||!accounts[0])throw new Error('No account selected');
+  const addr=accounts[0];
+  const chainId=await provider.request({method:'eth_chainId'});
+  const bal=await evmBalance(provider,addr,chainId);
+  WALLET={type:preferPhantom?'PHANTOM • EVM':'METAMASK',kind:'evm',address:addr,chainId,
+    name:(WALLET&&WALLET.address===addr&&WALLET.name)||'',...bal};
+  saveWallet();toast('✅ Logged in: '+shortAddr(addr));
+  if(provider.on&&!provider._wtBound){provider._wtBound=true;
+    provider.on('accountsChanged',a=>{if(WALLET&&WALLET.kind==='evm'){
+      if(!a.length){WALLET=null;saveWallet()}else connectEVM(WALLET.type.includes('PHANTOM')).catch(()=>{})}});
+    provider.on('chainChanged',()=>{if(WALLET&&WALLET.kind==='evm')
+      connectEVM(WALLET.type.includes('PHANTOM')).catch(()=>{})});}
+}
+async function solBalance(addr){
+  const r=await fetch('https://api.mainnet-beta.solana.com',{method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getBalance',params:[addr]})});
+  const j=await r.json(),lamports=j.result&&j.result.value;
+  if(lamports==null)throw new Error('RPC error');
+  return{balanceText:(lamports/1e9).toFixed(6)+' SOL',
+    network:'Solana Mainnet • native balance (read-only)',
+    explorer:'https://solscan.io/account/'+addr};
+}
+async function connectPhantomSol(silent){
+  const provider=solProvider();
+  if(!provider){
+    if(silent)return;
+    location.href='https://phantom.app/ul/browse/'+encodeURIComponent(location.href)
+      +'?ref='+encodeURIComponent(location.origin);return;
+  }
+  const res=await provider.connect(silent?{onlyIfTrusted:true}:undefined);
+  const addr=(res.publicKey||provider.publicKey).toString();
+  let bal;try{bal=await solBalance(addr)}
+  catch(e){bal={balanceText:'Balance unavailable (RPC)',network:'Solana Mainnet',
+    explorer:'https://solscan.io/account/'+addr}}
+  WALLET={type:'PHANTOM • SOLANA',kind:'solana',address:addr,
+    name:(WALLET&&WALLET.address===addr&&WALLET.name)||'',...bal};
+  saveWallet();if(!silent)toast('✅ Logged in: '+shortAddr(addr));
+  if(provider.on&&!provider._wtBound){provider._wtBound=true;
+    provider.on('accountChanged',pk=>{if(WALLET&&WALLET.kind==='solana'){
+      if(!pk){WALLET=null;saveWallet()}else connectPhantomSol(false).catch(()=>{})}});
+    provider.on('disconnect',()=>{if(WALLET&&WALLET.kind==='solana'){WALLET=null;saveWallet()}});}
+}
+function openWalletModal(){
+  $('detMM').textContent=evmProvider(false)?'● Detected':'Open in app / install';
+  $('detMM').className='det'+(evmProvider(false)?'':' no');
+  $('detPH').textContent=solProvider()?'● Detected':'Open in app / install';
+  $('detPH').className='det'+(solProvider()?'':' no');
+  $('detPHE').textContent=evmProvider(true)?'● Detected':'Not detected';
+  $('detPHE').className='det'+(evmProvider(true)?'':' no');
+  $('walletModal').classList.add('open');
+}
+$('connectBtn').onclick=()=>{if(WALLET){showView('portfolio');
+  document.getElementById('walletCard').scrollIntoView({behavior:'smooth'})}else openWalletModal()};
+$('connectBtn2').onclick=openWalletModal;
+$('walletClose').onclick=()=>$('walletModal').classList.remove('open');
+$('walletModal').addEventListener('click',e=>{if(e.target.id==='walletModal')
+  $('walletModal').classList.remove('open')});
+async function walletTry(fn){try{await fn();$('walletModal').classList.remove('open')}
+  catch(e){toast('⚠️ '+(e&&e.message?e.message.slice(0,90):'Connection cancelled'))}}
+$('optMetaMask').onclick=()=>walletTry(()=>connectEVM(false));
+$('optPhantom').onclick=()=>walletTry(()=>connectPhantomSol(false));
+$('optPhantomEvm').onclick=()=>walletTry(()=>connectEVM(true));
+$('wCopy').onclick=async()=>{if(!WALLET)return;
+  try{await navigator.clipboard.writeText(WALLET.address);toast('📋 Address copied')}
+  catch(e){toast(WALLET.address)}};
+$('wRefresh').onclick=()=>walletTry(async()=>{
+  if(!WALLET)return;$('wBal').textContent='Refreshing…';
+  if(WALLET.kind==='solana'){Object.assign(WALLET,await solBalance(WALLET.address))}
+  else{const p=evmProvider(WALLET.type.includes('PHANTOM'));
+    if(!p)throw new Error('Wallet not detected — reconnect');
+    const chainId=await p.request({method:'eth_chainId'});WALLET.chainId=chainId;
+    Object.assign(WALLET,await evmBalance(p,WALLET.address,chainId))}
+  saveWallet();toast('↻ Balance updated')});
+$('wNameSave').onclick=()=>{if(!WALLET)return;
+  WALLET.name=$('wNameInput').value.trim().slice(0,24);saveWallet();toast('✅ Name saved')};
+$('wDisconnect').onclick=async()=>{
+  if(WALLET&&WALLET.kind==='solana'){const p=solProvider();
+    if(p&&p.disconnect)try{await p.disconnect()}catch(e){}}
+  WALLET=null;saveWallet();toast('Disconnected bai (paper account stays)')};
+/* silent auto-reconnect if previously logged in (no popup) */
+(async()=>{renderWallet();if(!WALLET)return;
+  try{
+    if(WALLET.kind==='solana')await connectPhantomSol(true);
+    else{const p=evmProvider(WALLET.type.includes('PHANTOM'));if(!p)return;
+      const a=await p.request({method:'eth_accounts'});
+      if(a&&a[0]&&a[0].toLowerCase()===WALLET.address.toLowerCase()){
+        const chainId=await p.request({method:'eth_chainId'});WALLET.chainId=chainId;
+        Object.assign(WALLET,await evmBalance(p,WALLET.address,chainId));saveWallet()}}
+  }catch(e){/* stay logged-in view with last known balance */}
+})();
 </script></body></html>
