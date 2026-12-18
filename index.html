@@ -171,13 +171,92 @@ footer svg{width:24px;height:24px}
 .confbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0b90b,#16c784);transition:width .5s}
 .sigrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(96,130,190,.14);font-size:14px}
 .sigrow span{color:var(--mut)}
+
+/* ===== Cryptorio-style professional dark dashboard ===== */
+:root{--bg:#030d1a;--panel:#06182c;--panel2:#0a2138;--line:#123453;--txt:#dce9f5;--mut:#7d97b1;--grn:#00d084;--red:#ff3b5c;--acc:#00c2ff;--blue:#2962ff}
+body{background:radial-gradient(1000px 520px at 75% -10%,rgba(0,194,255,.12),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(0,208,132,.07),transparent 60%),linear-gradient(180deg,#04101f,#030b16);font-size:13.5px}
+body::before{background:linear-gradient(rgba(0,194,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,194,255,.04) 1px,transparent 1px);background-size:36px 36px}
+header{height:54px;padding:6px 14px;background:rgba(4,17,32,.94);border-bottom:1px solid #0e2c47;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+.logo{font-size:19px}.logo svg{width:32px;height:32px}
+.logo .wm{background:none;color:#fff;-webkit-text-fill-color:#fff}
+.logo .wm span{background:none;color:var(--acc);-webkit-text-fill-color:var(--acc)}
+.paper{background:rgba(0,194,255,.1);color:#5fd7ff;border-color:rgba(0,194,255,.5)}
+.wbtn{background:linear-gradient(90deg,#00c2ff,#00d084);color:#02131f;border-radius:6px;padding:8px 13px;box-shadow:0 4px 14px rgba(0,194,255,.3)}
+.ticker{background:#03101e;border-bottom:1px solid #0c2742}
+.ticker .track{padding:5px 0;font-size:11.5px}
+.warn{margin:10px 10px 0!important;padding:8px 12px;font-size:12px;border-radius:6px;background:rgba(0,194,255,.06);border:1px solid #11405f;color:#a9cbe4}
+.layout{max-width:none;grid-template-columns:296px minmax(0,1fr) 330px;gap:10px;padding:10px}
+@media(min-width:1100px){.layout,.statsbar,footer{margin-left:58px}.warn{margin-left:68px!important}.ticker{margin-left:58px}}
+.card{background:linear-gradient(170deg,rgba(9,31,53,.96),rgba(5,20,37,.97));border:1px solid #113453;border-radius:8px;padding:12px;box-shadow:0 8px 22px rgba(0,0,0,.38),inset 0 1px 0 rgba(140,200,255,.06);backdrop-filter:none}
+.card h3{font-size:11px;color:#69b7d8;letter-spacing:.1em;border-bottom:1px solid rgba(18,52,83,.8);padding-bottom:8px}
+.asset{padding:8px 6px;font-size:13.5px;border-bottom:1px solid rgba(18,52,83,.55);border-radius:6px}
+.asset.sel{background:linear-gradient(90deg,rgba(0,194,255,.16),rgba(0,208,132,.07));box-shadow:inset 3px 0 0 var(--acc)}
+.coin{width:28px;height:28px}.coin.big{width:38px;height:38px}
+.price{font-size:27px;letter-spacing:-.02em}
+#symTitle{font-size:17px}
+canvas#chart{height:470px}
+.tf button,.pct button{border-radius:5px;padding:6px 10px;font-size:12px;background:#081e34}
+.tf button.on{background:var(--acc);color:#02131f}
+.chip{border-radius:5px;padding:5px 9px;font-size:11px;background:#081e34}
+.chip.on{background:#0b4f7c;border-color:#00c2ff;color:#bdefff}
+input,select{background:#03101e;border-color:#16405f;border-radius:6px;padding:11px;font-size:15px}
+.tabs button{border-radius:6px;padding:11px;font-size:14px;background:#081e34}
+.tabs button.buy.on{background:#00b36b}.tabs button.sell.on{background:#e0284a}
+.bigbtn{border-radius:6px;padding:13px;font-size:15px}
+.bigbtn.buy{background:linear-gradient(90deg,#00b36b,#00d084)}
+.bigbtn.sell{background:linear-gradient(90deg,#d81f43,#ff3b5c)}
+.row{padding:6px 0;font-size:13px;border-bottom-color:rgba(18,52,83,.55)}
+table{font-size:12px}
+.news a{font-size:13px;padding:8px 0}
+.yn button{border-radius:6px;padding:13px;font-size:15px}
+.drop{border-radius:8px;padding:14px}
+.verdict{font-size:26px}
+footer{max-width:none;font-size:11.5px}
+.sidebar{display:none}
+@media(min-width:1100px){
+ .sidebar{display:flex;flex-direction:column;align-items:center;gap:6px;position:fixed;left:0;top:54px;bottom:0;width:58px;background:rgba(3,15,28,.96);border-right:1px solid #0e2c47;z-index:19;padding:12px 0}
+ .sidebar button{width:42px;height:42px;border-radius:8px;border:1px solid transparent;background:none;color:#7d97b1;font-size:19px;cursor:pointer}
+ .sidebar button:hover,.sidebar button.on{background:rgba(0,194,255,.13);border-color:rgba(0,194,255,.45);color:#5fd7ff}
+}
+.statsbar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px 10px 0}
+.stat{background:linear-gradient(160deg,rgba(9,31,53,.96),rgba(5,20,37,.97));border:1px solid #113453;border-radius:8px;padding:10px 13px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.stat small{display:block;color:#69b7d8;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.stat b{font-size:19px;display:block;margin-top:3px}
+.stat span{font-size:11.5px;color:var(--mut)}
+.obrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;font-family:ui-monospace,monospace;font-size:11.5px;padding:3.5px 6px;border-radius:3px;position:relative}
+.obrow i{position:absolute;right:0;top:0;bottom:0;opacity:.13;border-radius:3px}
+.obhead{color:var(--mut);font-weight:800;font-family:inherit}
+.mover{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid rgba(18,52,83,.55);font-size:13px;cursor:pointer}
+.mover .pr{margin-left:auto;text-align:right}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr;padding:8px 8px 90px}
+ .statsbar{grid-template-columns:1fr 1fr;padding:8px 8px 0;gap:8px}
+ .stat b{font-size:16px}
+ canvas#chart{height:320px}
+ header{height:auto}
+ .warn{margin:8px 8px 0!important}
+}
 </style></head><body>
 <header><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0b90b"/><stop offset="1" stop-color="#16c784"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="#0d1526" stroke="rgba(240,185,11,.45)"/><path d="M9 43 Q19 23 29 37 T49 27" fill="none" stroke="url(#lg)" stroke-width="6" stroke-linecap="round"/><path d="M43 18 L51 24 L43 30" fill="none" stroke="#16c784" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="47" width="5" height="8" rx="1.5" fill="#16c784" opacity=".85"/><rect x="24" y="50" width="5" height="5" rx="1.5" fill="#ea3943" opacity=".85"/><rect x="35" y="45" width="5" height="10" rx="1.5" fill="#16c784" opacity=".85"/></svg><span class="wm">Wave<span>Trade</span></span></div><span class="paper">PAPER • NO REAL MONEY</span>
 <button class="wbtn" id="connectBtn">🔐 Login / Connect Wallet</button><div class="hbal"><small>Paper Equity</small><b id="hEquity">$100,000.00</b></div></header>
+<aside class="sidebar" aria-label="Dashboard">
+ <button class="on" title="Dashboard" onclick="scrollTo({top:0,behavior:'smooth'})">▦</button>
+ <button title="Chart" onclick="showView('trade');document.getElementById('chartCard').scrollIntoView({behavior:'smooth'})">📈</button>
+ <button title="Markets" onclick="showView('markets');scrollTo({top:0,behavior:'smooth'})">☰</button>
+ <button title="Predict" onclick="showView('trade');document.getElementById('shotDrop').scrollIntoView({behavior:'smooth'})">📸</button>
+ <button title="Wallet" onclick="showView('portfolio');document.getElementById('walletCard').scrollIntoView({behavior:'smooth'})">👛</button>
+ <button title="News" onclick="showView('trade');document.getElementById('news').scrollIntoView({behavior:'smooth'})">📰</button>
+</aside>
 <div class="ticker" aria-hidden="true"><div class="track" id="tickerTrack"></div></div>
 
 <div class="warn" style="margin-top:12px"><b>Paper trading only.</b> Virtual $100,000 — dili ni tinuod kwarta, walay deposit/withdrawal. Live crypto prices from Coinbase. Ang Sara impeachment contract kay simulated odds ra para practice, dili tinuod prediction market. Trading risky — practice una, ayaw gamit tuition money.</div>
 
+<div class="statsbar">
+ <div class="stat"><small>Paper Equity</small><b id="stEquity">$100,000</b><span id="stPnl">P&amp;L —</span></div>
+ <div class="stat"><small>Bitcoin • BTC</small><b id="stBTC">—</b><span id="stBTCc">24h —</span></div>
+ <div class="stat"><small>Ethereum • ETH</small><b id="stETH">—</b><span id="stETHc">24h —</span></div>
+ <div class="stat"><small>Market Mood</small><b id="stMood">—</b><span id="stMoodSub">gainers / 8 coins</span></div>
+</div>
 <div class="layout">
  <!-- LEFT: markets + impeachment -->
  <section data-view="markets" class="show">
@@ -189,7 +268,9 @@ footer svg{width:24px;height:24px}
   <div id="assets"></div>
   <p style="color:var(--mut);font-size:12px;margin-top:8px" id="upd">Connecting…</p></div>
 
-  <div class="card" style="margin-top:12px"><h3>🇵🇭 Sara Duterte Impeachment</h3>
+  <div class="card" style="margin-top:10px"><h3>🔥 Top Movers • 24h</h3><div id="movers"><p style="color:var(--mut)">Loading…</p></div></div>
+
+  <div class="card" style="margin-top:10px"><h3>🇵🇭 Sara Duterte Impeachment</h3>
    <p style="font-size:15px;line-height:1.45"><b>Will VP Sara Duterte be impeached / removed?</b><br><small style="color:var(--mut)">Simulated paper contract • price = implied chance</small></p>
    <div class="bar"><i id="yesBar" style="width:38%"></i></div>
    <div class="row"><span>YES</span><b class="up" id="yesP">38¢</b></div>
@@ -293,7 +374,15 @@ footer svg{width:24px;height:24px}
    <button class="bigbtn buy" id="execBtn">Buy BTC</button>
   </div>
 
-  <div class="card" style="margin-top:12px"><h3>Portfolio</h3>
+  <div class="card" style="margin-top:10px"><h3>📚 Order Book • <span id="obSym">BTC</span></h3>
+   <div class="obrow obhead"><span>Price</span><span>Amount</span><span style="text-align:right">Total</span></div>
+   <div id="obAsks"></div>
+   <div class="obrow" style="font-weight:900;font-size:14px;border-block:1px solid #16405f;margin:4px 0"><span id="obMid">—</span><span style="color:var(--mut);font-size:11px">spread</span><span id="obSpread" style="text-align:right">—</span></div>
+   <div id="obBids"></div>
+   <p style="color:var(--mut);font-size:11px;margin-top:7px">Simulated depth around live Coinbase price — practice only.</p>
+  </div>
+
+  <div class="card" style="margin-top:10px"><h3>Portfolio</h3>
    <div class="row"><span>Equity</span><b id="pEquity">—</b></div>
    <div class="row"><span>Cash</span><b id="pCash">—</b></div>
    <div class="row"><span>Total P&amp;L</span><b id="pPnl">—</b></div>
@@ -935,5 +1024,40 @@ $('wDisconnect').onclick=async()=>{
         const chainId=await p.request({method:'eth_chainId'});WALLET.chainId=chainId;
         Object.assign(WALLET,await evmBalance(p,WALLET.address,chainId));saveWallet()}}
   }catch(e){/* stay logged-in view with last known balance */}
+})();
+
+/* ===== Professional dashboard widgets: stats, movers, order book ===== */
+(function(){
+ function pct(sym){const ch=chgOf(sym);return (ch>=0?'▲ +':'▼ ')+ch.toFixed(2)+'%'}
+ function obRows(price,dir){
+   let tot=0,out='';
+   for(let i=6;i>=1;i--){const off=price*0.0004*i*(1+((i*37)%5)/8);
+     const px=dir>0?price+off:price-off, amt=(0.08+((i*53)%90)/28)*(price>1000?1:price>10?40:900);
+     tot+=amt;const w=Math.min(92,18+i*11);
+     out+=`<div class="obrow"><i style="width:${w}%;background:${dir>0?'#ff3b5c':'#00d084'}"></i><span class="${dir>0?'dn':'up'}">${fmtP(px)}</span><span>${amt.toFixed(price>1000?4:2)}</span><span style="text-align:right">${tot.toFixed(price>1000?4:2)}</span></div>`}
+   return dir>0?out:out.split('</div>').reverse().join('</div>');
+ }
+ function dash(){
+   try{
+     const e=equity(),pnl=e-100000;
+     $('stEquity').textContent=fmt(e);
+     $('stPnl').innerHTML=`P&amp;L <b class="${pnl>=0?'up':'dn'}">${pnl>=0?'+':''}${fmt(pnl)}</b>`;
+     if(prices.BTC){$('stBTC').textContent=fmtP(prices.BTC);$('stBTCc').innerHTML=`<span class="${chgOf('BTC')>=0?'up':'dn'}">${pct('BTC')}</span> 24h`}
+     if(prices.ETH){$('stETH').textContent=fmtP(prices.ETH);$('stETHc').innerHTML=`<span class="${chgOf('ETH')>=0?'up':'dn'}">${pct('ETH')}</span> 24h`}
+     const gainers=ASSETS.filter(a=>chgOf(a.s)>0).length;
+     $('stMood').innerHTML=gainers>=5?'<span class="up">Bullish ↗</span>':gainers<=3?'<span class="dn">Bearish ↘</span>':'<span style="color:#f0b90b">Neutral →</span>';
+     $('stMoodSub').textContent=gainers+' gainers / 8 coins';
+     const mv=[...ASSETS].sort((a,b)=>Math.abs(chgOf(b.s))-Math.abs(chgOf(a.s))).slice(0,5);
+     $('movers').innerHTML=mv.map(a=>`<div class="mover" onclick="selectAsset('${a.s}')">
+       <span class="coin" style="width:26px;height:26px">${coinImg(a)}</span><span><b>${a.s}</b><br><small style="color:var(--mut)">${a.n}</small></span>
+       <span class="pr"><b>${prices[a.s]?fmtP(prices[a.s]):'—'}</b><br><small class="${chgOf(a.s)>=0?'up':'dn'}">${pct(a.s)}</small></span></div>`).join('');
+     const p=prices[sel];
+     $('obSym').textContent=sel;
+     if(p){$('obAsks').innerHTML=obRows(p,1);$('obBids').innerHTML=obRows(p,-1);
+       $('obMid').textContent=fmtP(p);$('obMid').className=chgOf(sel)>=0?'up':'dn';
+       $('obSpread').textContent=fmtP(p*0.0008)}
+   }catch(e){}
+ }
+ dash();setInterval(dash,4000);
 })();
 </script></body></html>
