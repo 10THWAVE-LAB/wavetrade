@@ -176,7 +176,7 @@ footer svg{width:24px;height:24px}
 :root{--bg:#030d1a;--panel:#06182c;--panel2:#0a2138;--line:#123453;--txt:#dce9f5;--mut:#7d97b1;--grn:#00d084;--red:#ff3b5c;--acc:#00c2ff;--blue:#2962ff}
 body{background:radial-gradient(1000px 520px at 75% -10%,rgba(0,194,255,.12),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(0,208,132,.07),transparent 60%),linear-gradient(180deg,#04101f,#030b16);font-size:13.5px}
 body::before{background:linear-gradient(rgba(0,194,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,194,255,.04) 1px,transparent 1px);background-size:36px 36px}
-header{height:54px;padding:6px 14px;background:rgba(4,17,32,.94);border-bottom:1px solid #0e2c47;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+header{height:68px;padding:6px 14px;background:rgba(4,17,32,.94);border-bottom:1px solid #0e2c47;box-shadow:0 4px 18px rgba(0,0,0,.45)}
 .logo{font-size:19px}.logo svg{width:32px;height:32px}
 .logo .wm{background:none;color:#fff;-webkit-text-fill-color:#fff}
 .logo .wm span{background:none;color:var(--acc);-webkit-text-fill-color:var(--acc)}
@@ -214,7 +214,7 @@ table{font-size:12px}
 footer{max-width:none;font-size:11.5px}
 .sidebar{display:none}
 @media(min-width:1100px){
- .sidebar{display:flex;flex-direction:column;align-items:center;gap:6px;position:fixed;left:0;top:54px;bottom:0;width:58px;background:rgba(3,15,28,.96);border-right:1px solid #0e2c47;z-index:19;padding:12px 0}
+ .sidebar{display:flex;flex-direction:column;align-items:center;gap:6px;position:fixed;left:0;top:68px;bottom:0;width:58px;background:rgba(3,15,28,.96);border-right:1px solid #0e2c47;z-index:19;padding:12px 0}
  .sidebar button{width:42px;height:42px;border-radius:8px;border:1px solid transparent;background:none;color:#7d97b1;font-size:19px;cursor:pointer}
  .sidebar button:hover,.sidebar button.on{background:rgba(0,194,255,.13);border-color:rgba(0,194,255,.45);color:#5fd7ff}
 }
@@ -236,9 +236,21 @@ footer{max-width:none;font-size:11.5px}
  header{height:auto}
  .warn{margin:8px 8px 0!important}
 }
+
+/* Header profile (connected wallet) */
+.hprofile{display:none;align-items:center;gap:9px;margin-left:auto;background:rgba(0,208,132,.08);border:1px solid rgba(0,208,132,.45);border-radius:10px;padding:5px 8px 5px 6px;min-width:0}
+.hprofile.show{display:flex}
+.havatar{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;color:#fff;background:#f0b90b;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.hmeta{min-width:0;line-height:1.15;cursor:pointer}
+.hmeta b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.hmeta span{display:block;font-size:11.5px;color:#7ee2b8;font-family:ui-monospace,monospace;white-space:nowrap}
+.hmeta small{display:block;font-size:10px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.hdisc{flex:none;background:rgba(234,57,67,.14);color:#ff7b86;border:1px solid rgba(234,57,67,.55);border-radius:7px;padding:8px 11px;font-weight:900;cursor:pointer}
+.hdisc:hover{background:#ea3943;color:#fff}
+@media(max-width:900px){.paper{display:none}header{gap:7px;padding:6px 8px}.logo{font-size:16px}.hprofile{gap:6px;padding:4px 6px 4px 4px}.havatar{width:30px;height:30px}.hmeta b{max-width:64px;font-size:12px}.hmeta span{font-size:10px}.hmeta small{display:none}.hdisc{padding:7px 7px;font-size:11px}.hbal{display:none}}
 </style></head><body>
 <header><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0b90b"/><stop offset="1" stop-color="#16c784"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="#0d1526" stroke="rgba(240,185,11,.45)"/><path d="M9 43 Q19 23 29 37 T49 27" fill="none" stroke="url(#lg)" stroke-width="6" stroke-linecap="round"/><path d="M43 18 L51 24 L43 30" fill="none" stroke="#16c784" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="47" width="5" height="8" rx="1.5" fill="#16c784" opacity=".85"/><rect x="24" y="50" width="5" height="5" rx="1.5" fill="#ea3943" opacity=".85"/><rect x="35" y="45" width="5" height="10" rx="1.5" fill="#16c784" opacity=".85"/></svg><span class="wm">Wave<span>Trade</span></span></div><span class="paper">PAPER • NO REAL MONEY</span>
-<button class="wbtn" id="connectBtn">🔐 Login / Connect Wallet</button><div class="hbal"><small>Paper Equity</small><b id="hEquity">$100,000.00</b></div></header>
+<button class="wbtn" id="connectBtn" style="margin-left:auto">🔐 Login / Connect Wallet</button><div class="hprofile" id="hProfile"><div class="havatar" id="hAvatar">W</div><div class="hmeta" id="hMeta" title="Open wallet profile"><b id="hName">Trader</b><span>🟢 <span id="hAddr">Connected</span></span><small id="hType">WALLET • CONNECTED</small></div><button class="hdisc" id="hDisconnect">Disconnect</button></div><div class="hbal"><small>Paper Equity</small><b id="hEquity">$100,000.00</b></div></header>
 <aside class="sidebar" aria-label="Dashboard">
  <button class="on" title="Dashboard" onclick="scrollTo({top:0,behavior:'smooth'})">▦</button>
  <button title="Chart" onclick="showView('trade');document.getElementById('chartCard').scrollIntoView({behavior:'smooth'})">📈</button>
@@ -902,9 +914,15 @@ function saveWallet(){WALLET?localStorage.setItem('wavetrade_wallet',JSON.string
 function renderWallet(){
   const btn=$('connectBtn');
   if(!WALLET){$('walletOut').style.display='block';$('walletIn').style.display='none';
+    btn.style.display='';$('hProfile').classList.remove('show');
     btn.textContent='🔐 Login / Connect Wallet';btn.classList.remove('connected');return}
   $('walletOut').style.display='none';$('walletIn').style.display='block';
-  btn.textContent='🟢 '+shortAddr(WALLET.address);btn.classList.add('connected');
+  btn.style.display='none';$('hProfile').classList.add('show');
+  $('hName').textContent=WALLET.name||'Trader';
+  $('hAddr').textContent=shortAddr(WALLET.address);
+  $('hAddr').title=WALLET.address;
+  $('hType').textContent=WALLET.type+' • CONNECTED';
+  $('hAvatar').textContent=(WALLET.name||'W')[0].toUpperCase();
   $('wName').textContent=WALLET.name||'Trader';
   $('wNameInput').value=WALLET.name||'';
   $('wType').textContent=WALLET.type;
@@ -913,7 +931,7 @@ function renderWallet(){
   $('wNet').textContent=WALLET.network||'';
   $('wExplorer').href=WALLET.explorer||'#';
   const hue=[...WALLET.address].reduce((a,c)=>a+c.charCodeAt(0),0)%360;
-  $('wAvatar').style.background=`hsl(${hue} 70% 45%)`;
+  $('wAvatar').style.background=`hsl(${hue} 70% 45%)`; $('hAvatar').style.background=`hsl(${hue} 70% 45%)`;
   $('wAvatar').textContent=(WALLET.name||'W')[0].toUpperCase();
 }
 async function evmBalance(provider,addr,chainId){
@@ -1010,10 +1028,14 @@ $('wRefresh').onclick=()=>walletTry(async()=>{
   saveWallet();toast('↻ Balance updated')});
 $('wNameSave').onclick=()=>{if(!WALLET)return;
   WALLET.name=$('wNameInput').value.trim().slice(0,24);saveWallet();toast('✅ Name saved')};
-$('wDisconnect').onclick=async()=>{
+async function disconnectWallet(){
   if(WALLET&&WALLET.kind==='solana'){const p=solProvider();
     if(p&&p.disconnect)try{await p.disconnect()}catch(e){}}
-  WALLET=null;saveWallet();toast('Disconnected bai (paper account stays)')};
+  WALLET=null;saveWallet();toast('Disconnected bai (paper account stays)')}
+$('wDisconnect').onclick=disconnectWallet;
+$('hDisconnect').onclick=disconnectWallet;
+$('hMeta').onclick=()=>{showView('portfolio');
+  document.getElementById('walletCard').scrollIntoView({behavior:'smooth'})};
 /* silent auto-reconnect if previously logged in (no popup) */
 (async()=>{renderWallet();if(!WALLET)return;
   try{
