@@ -2,6 +2,9 @@
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>WaveTrade — Paper Trading Platform</title>
+<meta name="description" content="WaveTrade paper trading platform: live crypto prices, TradingView-style charts, MetaMask & Phantom wallet login.">
+<meta name="theme-color" content="#0a0e17">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f0b90b'/%3E%3Cstop offset='1' stop-color='%2316c784'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230a0e17'/%3E%3Cpath d='M8 42 Q18 22 28 36 T48 26' fill='none' stroke='url(%23g)' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M42 18 L50 24 L42 30' fill='none' stroke='%2316c784' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0a0e17;--panel:#111827;--panel2:#162032;--line:#1f2b42;--txt:#e8eef7;--mut:#8fa3bd;--grn:#16c784;--red:#ea3943;--acc:#f0b90b;--blue:#3861fb}
@@ -99,9 +102,59 @@ canvas#subChart{width:100%;height:150px;display:block}
 .star.fav{color:var(--acc)}
 .spark{width:64px;height:26px;flex:none}
 @media(max-width:900px){canvas#chart{height:320px}.spark{display:none}}
+
+/* ===== Logo / background polish ===== */
+body{background:
+ radial-gradient(900px 500px at 85% -10%,rgba(240,185,11,.14),transparent 60%),
+ radial-gradient(800px 520px at -10% 20%,rgba(41,98,255,.16),transparent 60%),
+ radial-gradient(700px 500px at 60% 110%,rgba(22,199,132,.10),transparent 60%),
+ linear-gradient(180deg,#0a0e17,#0b1120 45%,#090d16);
+ min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:
+  linear-gradient(rgba(56,97,251,.055) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(56,97,251,.055) 1px,transparent 1px);
+ background-size:44px 44px;
+ -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%);
+ mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%)}
+header{background:rgba(10,14,23,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ border-bottom:1px solid rgba(240,185,11,.22);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.logo{display:flex;align-items:center;gap:9px;letter-spacing:-.02em}
+.logo svg{width:36px;height:36px;flex:none;filter:drop-shadow(0 4px 10px rgba(240,185,11,.35))}
+.logo .wm{background:linear-gradient(90deg,#fff,#ffe9a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .wm span{color:transparent;background:linear-gradient(90deg,#f0b90b,#16c784);-webkit-background-clip:text;background-clip:text}
+.card{background:linear-gradient(165deg,rgba(24,36,58,.92),rgba(15,23,39,.94));
+ border:1px solid rgba(96,130,190,.22);box-shadow:0 14px 34px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.05);
+ backdrop-filter:blur(8px)}
+.card h3{display:flex;align-items:center;gap:7px}
+.warn{background:linear-gradient(90deg,rgba(58,38,0,.9),rgba(42,22,0,.85));box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.coin{font-size:17px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);
+ box-shadow:inset 0 -6px 12px rgba(0,0,0,.35),inset 0 4px 8px rgba(255,255,255,.35),0 5px 12px rgba(0,0,0,.4);
+ border:2px solid rgba(255,255,255,.28)}
+.coin.big{width:44px;height:44px;font-size:22px}
+.asset{border-radius:12px;transition:background .15s,transform .15s}
+.asset:hover{background:rgba(41,98,255,.10)}
+.asset.sel{background:linear-gradient(90deg,rgba(240,185,11,.14),rgba(41,98,255,.10));
+ box-shadow:inset 3px 0 0 var(--acc)}
+.symhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ticker{overflow:hidden;border-bottom:1px solid rgba(96,130,190,.18);
+ background:rgba(9,13,22,.75);backdrop-filter:blur(10px)}
+.ticker .track{display:flex;gap:34px;width:max-content;padding:7px 0;animation:tick 38s linear infinite;
+ font-size:12.5px;font-weight:800;color:var(--mut);white-space:nowrap}
+.ticker b{color:var(--txt)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.wopt .wic{box-shadow:inset 0 -8px 14px rgba(0,0,0,.3),inset 0 4px 8px rgba(255,255,255,.35),0 6px 14px rgba(0,0,0,.4);
+ border:2px solid rgba(255,255,255,.3)}
+.wbtn{box-shadow:0 6px 18px rgba(240,185,11,.3)}
+.bigbtn{box-shadow:0 8px 20px rgba(0,0,0,.35)}
+footer{max-width:1500px;margin:4px auto 0;padding:18px 16px 96px;color:var(--mut);
+ font-size:12.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+footer svg{width:24px;height:24px}
+@media(min-width:901px){footer{padding-bottom:26px}}
 </style></head><body>
-<header><div class="logo">Wave<span>Trade</span></div><span class="paper">PAPER • NO REAL MONEY</span>
+<header><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0b90b"/><stop offset="1" stop-color="#16c784"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="#0d1526" stroke="rgba(240,185,11,.45)"/><path d="M9 43 Q19 23 29 37 T49 27" fill="none" stroke="url(#lg)" stroke-width="6" stroke-linecap="round"/><path d="M43 18 L51 24 L43 30" fill="none" stroke="#16c784" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="47" width="5" height="8" rx="1.5" fill="#16c784" opacity=".85"/><rect x="24" y="50" width="5" height="5" rx="1.5" fill="#ea3943" opacity=".85"/><rect x="35" y="45" width="5" height="10" rx="1.5" fill="#16c784" opacity=".85"/></svg><span class="wm">Wave<span>Trade</span></span></div><span class="paper">PAPER • NO REAL MONEY</span>
 <button class="wbtn" id="connectBtn">🔐 Login / Connect Wallet</button><div class="hbal"><small>Paper Equity</small><b id="hEquity">$100,000.00</b></div></header>
+<div class="ticker" aria-hidden="true"><div class="track" id="tickerTrack"></div></div>
 
 <div class="warn" style="margin-top:12px"><b>Paper trading only.</b> Virtual $100,000 — dili ni tinuod kwarta, walay deposit/withdrawal. Live crypto prices from Coinbase. Ang Sara impeachment contract kay simulated odds ra para practice, dili tinuod prediction market. Trading risky — practice una, ayaw gamit tuition money.</div>
 
@@ -135,7 +188,7 @@ canvas#subChart{width:100%;height:150px;display:block}
  <section data-view="trade" class="show">
   <div class="card">
    <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
-     <h2 id="symTitle">BTC / USD</h2><div class="price" id="bigPrice">—</div><div class="chg" id="bigChg"></div>
+     <span class="coin big" id="symCoin" style="background:#f7931a">₿</span><h2 id="symTitle">BTC / USD</h2><div class="price" id="bigPrice">—</div><div class="chg" id="bigChg"></div>
    </div>
    <div class="tf" style="margin:10px 0">
      <button data-g="60">1m</button><button data-g="300">5m</button>
@@ -219,6 +272,10 @@ canvas#subChart{width:100%;height:150px;display:block}
  </section>
 </div>
 
+<footer><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0d1526" stroke="rgba(240,185,11,.45)"/><path d="M9 43 Q19 23 29 37 T49 27" fill="none" stroke="#f0b90b" stroke-width="6" stroke-linecap="round"/><path d="M43 18 L51 24 L43 30" fill="none" stroke="#16c784" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<b style="color:var(--txt)">WaveTrade</b><span>Paper trading platform • live prices Coinbase • wallet login read-only</span>
+<span style="margin-left:auto">Practice lang bai — dili financial advice, ayaw gamit tuition money.</span></footer>
+
 <nav class="mobile">
  <button data-v="markets">Markets</button><button data-v="trade" class="on">Trade</button><button data-v="portfolio">Portfolio</button>
 </nav>
@@ -226,13 +283,13 @@ canvas#subChart{width:100%;height:150px;display:block}
 <div class="modal" id="walletModal"><div class="mbox">
  <h2>🔐 Login to WaveTrade</h2>
  <p>Connect your wallet to login. Address + balance ra ang basahon — walay transaction, walay seed phrase pangayoon. Paper trading stays $100,000 virtual.</p>
- <button class="wopt" id="optMetaMask"><span class="wic" style="background:#f6851b">🦊</span>
+ <button class="wopt" id="optMetaMask"><span class="wic" style="background:linear-gradient(145deg,#f6851b,#e2761b)">🦊</span>
    <span><b>MetaMask</b><small>Ethereum / EVM • shows ETH balance</small></span>
    <span class="det" id="detMM">checking…</span></button>
- <button class="wopt" id="optPhantom"><span class="wic" style="background:#ab9ff2">👻</span>
+ <button class="wopt" id="optPhantom"><span class="wic" style="background:linear-gradient(145deg,#ab9ff2,#7c6cf0)">👻</span>
    <span><b>Phantom</b><small>Solana • shows SOL balance</small></span>
    <span class="det" id="detPH">checking…</span></button>
- <button class="wopt" id="optPhantomEvm"><span class="wic" style="background:#4c3f8f">👻</span>
+ <button class="wopt" id="optPhantomEvm"><span class="wic" style="background:linear-gradient(145deg,#6d5bd0,#3d2f7a)">👻</span>
    <span><b>Phantom (Ethereum)</b><small>Use Phantom's EVM account • ETH balance</small></span>
    <span class="det" id="detPHE">checking…</span></button>
  <p style="margin-top:14px;font-size:12px">On phone with no wallet browser? Tapping a wallet opens it in the MetaMask / Phantom app. Desktop: install the extension first, then refresh.</p>
@@ -242,10 +299,11 @@ canvas#subChart{width:100%;height:150px;display:block}
 
 <script>
 const ASSETS=[
- {s:'BTC',n:'Bitcoin',c:'#f7931a'},{s:'ETH',n:'Ethereum',c:'#627eea'},
- {s:'SOL',n:'Solana',c:'#14f195'},{s:'XRP',n:'XRP',c:'#25a4e9'},
- {s:'DOGE',n:'Dogecoin',c:'#c2a633'},{s:'ADA',n:'Cardano',c:'#3468d1'},
- {s:'LINK',n:'Chainlink',c:'#2a5ada'},{s:'AVAX',n:'Avalanche',c:'#e84142'}];
+ {s:'BTC',n:'Bitcoin',c:'#f7931a',i:'₿'},{s:'ETH',n:'Ethereum',c:'#627eea',i:'Ξ'},
+ {s:'SOL',n:'Solana',c:'linear-gradient(135deg,#9945ff,#14f195)',i:'◎'},{s:'XRP',n:'XRP',c:'#23292f',i:'✕'},
+ {s:'DOGE',n:'Dogecoin',c:'#c2a633',i:'Ð'},{s:'ADA',n:'Cardano',c:'#3468d1',i:'₳'},
+ {s:'LINK',n:'Chainlink',c:'#2a5ada',i:'⬡'},{s:'AVAX',n:'Avalanche',c:'#e84142',i:'▲'}];
+const assetOf=s=>ASSETS.find(a=>a.s===s)||{c:'#3861fb',i:s[0]};
 let prices={},stats={},candles=[],sel='BTC',side='buy',gran=3600,cType='candle';
 let sparkData={},favs=new Set(JSON.parse(localStorage.getItem('wavetrade_favs')||'["BTC","SOL"]')),
  wlQuery='',wlSort='fav',hoverIdx=-1,
@@ -260,6 +318,11 @@ function save(){localStorage.setItem('wavetrade',JSON.stringify(S))}
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
 
 
+function renderTicker(){
+ const items=ASSETS.map(a=>{const p=prices[a.s],ch=chgOf(a.s);
+  return `<span>${a.i} <b>${a.s}</b> ${p?fmtP(p):'—'} <span class="${ch>=0?'up':'dn'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</span></span>`}).join('');
+ $('tickerTrack').innerHTML=items+items;
+}
 function chgOf(s){const p=prices[s],st=stats[s];return st&&st.open&&p?(p-st.open)/st.open*100:0}
 function renderAssets(){
  let list=ASSETS.filter(a=>(a.s+' '+a.n).toLowerCase().includes(wlQuery));
@@ -270,7 +333,7 @@ function renderAssets(){
   return `<div class="asset ${a.s===sel?'sel':''}" onclick="selectAsset('${a.s}')">
    <button class="star ${favs.has(a.s)?'fav':''}" title="Favorite"
      onclick="event.stopPropagation();toggleFav('${a.s}')">${favs.has(a.s)?'★':'☆'}</button>
-   <span class="coin" style="background:${a.c}">${a.s[0]}</span>
+   <span class="coin" style="background:${a.c}">${a.i}</span>
    <span><b>${a.s}</b><small>${a.n}</small></span>
    <canvas class="spark" id="spark-${a.s}" width="128" height="52"></canvas>
    <span class="pr"><b>${p?fmtP(p):'—'}</b><small class="${ch>=0?'up':'dn'}">${st?(ch>=0?'▲':'▼')+' '+Math.abs(ch).toFixed(2)+'%':''}</small></span></div>`}).join('')
@@ -307,7 +370,7 @@ async function loadPrices(){
   }));
   $('upd').textContent='Live • updated '+new Date().toLocaleTimeString()+' • Coinbase';
  }catch(e){$('upd').textContent='Price feed error — retrying…'}
- renderAssets();renderTrade();renderPortfolio();
+ renderAssets();renderTicker();renderTrade();renderPortfolio();
 }
 async function loadCandles(){
  try{
@@ -438,6 +501,7 @@ function equity(){let e=S.cash;
 function renderTrade(){
  const p=prices[sel],st=stats[sel];
  $('symTitle').textContent=sel+' / USD';
+ const _a=assetOf(sel);$('symCoin').style.background=_a.c;$('symCoin').textContent=_a.i;
  $('bigPrice').textContent=p?fmtP(p):'—';
  if(st&&p){const ch=(p-st.open)/st.open*100;
   $('bigChg').textContent=(ch>=0?'▲ ':'▼ ')+Math.abs(ch).toFixed(2)+'% (24h)';
@@ -465,7 +529,7 @@ function renderPortfolio(){
  $('pPnl').innerHTML=`<span class="${pnl>=0?'up':'dn'}">${pnl>=0?'+':''}${fmt(pnl)} (${(pnl/1000).toFixed(2)}%)</span>`;
  const rows=Object.keys(S.hold).filter(s=>S.hold[s].qty>1e-9).map(s=>{
   const h=S.hold[s],p=prices[s]||h.avg,v=h.qty*p,pl=v-h.qty*h.avg;
-  return `<tr><td><b>${s}</b></td><td>${h.qty.toFixed(5)}</td><td>${fmtP(h.avg)}</td><td>${fmt(v)}</td>
+  return `<tr><td><span class="coin" style="background:${assetOf(s).c};width:24px;height:24px;font-size:12px;display:inline-grid;vertical-align:-6px;margin-right:6px">${assetOf(s).i}</span><b>${s}</b></td><td>${h.qty.toFixed(5)}</td><td>${fmtP(h.avg)}</td><td>${fmt(v)}</td>
   <td class="${pl>=0?'up':'dn'}">${pl>=0?'+':''}${fmt(pl)}</td></tr>`}).join('');
  $('holdings').innerHTML=rows||'<tr><td colspan="5" style="color:var(--mut)">No holdings yet — buy something!</td></tr>';
  $('history').innerHTML=S.hist.length?S.hist.slice(0,15).map(h=>
