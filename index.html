@@ -297,17 +297,13 @@ async function loadNews(){
  const q=encodeURIComponent('Sara Duterte impeachment');
  const rss=`https://news.google.com/rss/search?q=${q}&hl=en-PH&gl=PH&ceid=PH:en`;
  try{
-  const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(rss));
-  const txt=await r.text();
-  const doc=new DOMParser().parseFromString(txt,'text/xml');
-  const items=[...doc.querySelectorAll('item')].slice(0,8);
+  const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss));
+  const j=await r.json();
+  const items=(j.items||[]).slice(0,8);
   if(!items.length)throw 0;
   $('news').innerHTML=items.map(i=>{
-   const t=i.querySelector('title')?.textContent||'';
-   const l=i.querySelector('link')?.textContent||'#';
-   const d=i.querySelector('pubDate')?.textContent||'';
-   const src=i.querySelector('source')?.textContent||'';
-   return `<a href="${l}" target="_blank" rel="noopener">${t}<br><small>${src} • ${d?new Date(d).toLocaleDateString():''}</small></a>`}).join('');
+   const src=(i.title.split(' - ').pop()||'');
+   return `<a href="${i.link}" target="_blank" rel="noopener">${i.title}<br><small>${src} • ${i.pubDate?new Date(i.pubDate).toLocaleDateString():''}</small></a>`}).join('');
  }catch(e){
   $('news').innerHTML='<p style="color:var(--mut)">Headlines feed unavailable — use the news links below bai.</p>';
  }
