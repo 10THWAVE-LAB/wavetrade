@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WaveTrade — Paper Trading Platform</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0a0e17;--panel:#111827;--panel2:#162032;--line:#1f2b42;--txt:#e8eef7;--mut:#8fa3bd;--grn:#16c784;--red:#ea3943;--acc:#f0b90b;--blue:#3861fb}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-top:env(safe-area-inset-top)}
+a{color:#6ea8ff}
+header{position:sticky;top:0;z-index:20;background:rgba(10,14,23,.96);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 14px}
+.logo{font-weight:900;font-size:20px}.logo span{color:var(--acc)}
+.paper{background:#3a2c00;color:var(--acc);border:1px solid var(--acc);font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px}
+.hbal{margin-left:auto;text-align:right}.hbal small{color:var(--mut);display:block;font-size:11px}.hbal b{font-size:16px}
+.layout{display:grid;grid-template-columns:280px 1fr 320px;gap:12px;padding:12px;max-width:1500px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.asset{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--txt);padding:11px 4px;cursor:pointer;font-size:15px}
+.asset.sel{background:var(--panel2);border-radius:10px}
+.coin{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#000;flex:none}
+.asset .pr{margin-left:auto;text-align:right}.asset small{display:block;color:var(--mut)}
+.up{color:var(--grn)}.dn{color:var(--red)}
+.price{font-size:34px;font-weight:900}.chg{font-weight:700}
+canvas#chart{width:100%;height:340px;display:block}
+.tf button,.pct button{background:var(--panel2);color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer}
+.tf button.on{color:#000;background:var(--acc)}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:12px;border:0;border-radius:10px;font-weight:900;font-size:16px;cursor:pointer;background:var(--panel2);color:var(--mut)}
+.tabs button.buy.on{background:var(--grn);color:#fff}.tabs button.sell.on{background:var(--red);color:#fff}
+label{font-size:12px;color:var(--mut);display:block;margin:10px 0 5px}
+input,select{width:100%;background:#0d1422;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:13px;font-size:17px}
+.pct{display:flex;gap:6px;margin-top:8px}.pct button{flex:1}
+.bigbtn{width:100%;padding:15px;border:0;border-radius:12px;font-size:17px;font-weight:900;color:#fff;margin-top:14px;cursor:pointer}
+.bigbtn.buy{background:var(--grn)}.bigbtn.sell{background:var(--red)}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row span{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+th{color:var(--mut)}
+.news a{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--txt);font-size:14px;line-height:1.4}
+.news small{color:var(--mut)}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.yn button{padding:16px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--txt);font-weight:900;font-size:17px;cursor:pointer}
+.yn button.yes{border-color:var(--grn)}.yn button.no{border-color:var(--red)}
+.yn button.selY{background:var(--grn);color:#fff}.yn button.selN{background:var(--red);color:#fff}
+.bar{height:12px;background:var(--red);border-radius:99px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--grn)}
+.warn{background:#2a1600;border:1px solid #8a5a00;color:#ffd27a;border-radius:12px;padding:12px;font-size:13px;line-height:1.5;margin:0 12px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#fff;color:#000;font-weight:800;padding:12px 18px;border-radius:12px;display:none;z-index:50;max-width:92vw;text-align:center}
+.reset{background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:8px 12px;cursor:pointer}
+nav.mobile{display:none}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr;padding:10px 10px 90px}
+ canvas#chart{height:260px}.price{font-size:28px}
+ nav.mobile{display:flex;position:fixed;bottom:0;left:0;right:0;background:#0d1422;border-top:1px solid var(--line);z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+ nav.mobile button{flex:1;background:none;border:0;color:var(--mut);padding:12px 2px;font-weight:800;font-size:12px}
+ nav.mobile button.on{color:var(--acc)}
+ section[data-view]{display:none}section[data-view].show{display:block}
+}
+</style></head><body>
+<header><div class="logo">Wave<span>Trade</span></div><span class="paper">PAPER • NO REAL MONEY</span>
+<div class="hbal"><small>Portfolio Equity</small><b id="hEquity">$100,000.00</b></div></header>
+
+<div class="warn" style="margin-top:12px"><b>Paper trading only.</b> Virtual $100,000 — dili ni tinuod kwarta, walay deposit/withdrawal. Live crypto prices from Coinbase. Ang Sara impeachment contract kay simulated odds ra para practice, dili tinuod prediction market. Trading risky — practice una, ayaw gamit tuition money.</div>
+
+<div class="layout">
+ <!-- LEFT: markets + impeachment -->
+ <section data-view="markets" class="show">
+  <div class="card"><h3>Markets • Live</h3><div id="assets"></div>
+  <p style="color:var(--mut);font-size:12px;margin-top:8px" id="upd">Connecting…</p></div>
+
+  <div class="card" style="margin-top:12px"><h3>🇵🇭 Sara Duterte Impeachment</h3>
+   <p style="font-size:15px;line-height:1.45"><b>Will VP Sara Duterte be impeached / removed?</b><br><small style="color:var(--mut)">Simulated paper contract • price = implied chance</small></p>
+   <div class="bar"><i id="yesBar" style="width:38%"></i></div>
+   <div class="row"><span>YES</span><b class="up" id="yesP">38¢</b></div>
+   <div class="row"><span>NO</span><b class="dn" id="noP">62¢</b></div>
+   <label>Shares (paper, $1 payout if correct)</label>
+   <input id="ynShares" type="number" value="100" min="1">
+   <div class="yn" style="margin-top:10px">
+     <button class="yes" id="buyYes">BUY YES</button>
+     <button class="no" id="buyNo">BUY NO</button>
+   </div>
+   <div id="ynPos" style="margin-top:10px;font-size:14px"></div>
+  </div>
+ </section>
+
+ <!-- CENTER: chart + news -->
+ <section data-view="trade" class="show">
+  <div class="card">
+   <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+     <h2 id="symTitle">BTC / USD</h2><div class="price" id="bigPrice">—</div><div class="chg" id="bigChg"></div>
+   </div>
+   <div class="tf" style="margin:10px 0">
+     <button data-g="60">1m</button><button data-g="300">5m</button>
+     <button data-g="3600" class="on">1H</button><button data-g="21600">6H</button><button data-g="86400">1D</button>
+     <button id="chartType">Candles</button>
+   </div>
+   <canvas id="chart" width="900" height="340"></canvas>
+   <div class="row"><span>24h High</span><b id="hi">—</b></div>
+   <div class="row"><span>24h Low</span><b id="lo">—</b></div>
+   <div class="row"><span>24h Volume</span><b id="vol">—</b></div>
+  </div>
+
+  <div class="card news" style="margin-top:12px"><h3>📰 Sara Impeachment News</h3>
+   <div id="news"><p style="color:var(--mut)">Loading headlines…</p></div>
+   <p style="margin-top:10px;font-size:13px">Read more:
+    <a target="_blank" href="https://www.google.com/search?q=Sara+Duterte+impeachment&tbm=nws">Google News</a> ·
+    <a target="_blank" href="https://www.rappler.com/search/?q=Sara+Duterte+impeachment">Rappler</a> ·
+    <a target="_blank" href="https://newsinfo.inquirer.net/?s=Sara+Duterte+impeachment">Inquirer</a> ·
+    <a target="_blank" href="https://www.philstar.com/search?query=Sara+Duterte+impeachment">Philstar</a></p>
+  </div>
+ </section>
+
+ <!-- RIGHT: trade + portfolio -->
+ <section data-view="portfolio" class="show">
+  <div class="card"><h3>Trade</h3>
+   <div class="tabs"><button class="buy on" id="tabBuy">BUY</button><button class="sell" id="tabSell">SELL</button></div>
+   <label>Amount (USD paper)</label>
+   <input id="amt" type="number" value="1000" min="1">
+   <div class="pct"><button data-p="25">25%</button><button data-p="50">50%</button><button data-p="75">75%</button><button data-p="100">MAX</button></div>
+   <div class="row" style="margin-top:10px"><span>Price</span><b id="tPrice">—</b></div>
+   <div class="row"><span>You get ≈</span><b id="tQty">—</b></div>
+   <div class="row"><span>Cash available</span><b id="tCash">—</b></div>
+   <button class="bigbtn buy" id="execBtn">Buy BTC</button>
+  </div>
+
+  <div class="card" style="margin-top:12px"><h3>Portfolio</h3>
+   <div class="row"><span>Equity</span><b id="pEquity">—</b></div>
+   <div class="row"><span>Cash</span><b id="pCash">—</b></div>
+   <div class="row"><span>Total P&amp;L</span><b id="pPnl">—</b></div>
+   <div style="overflow-x:auto"><table><thead><tr><th>Asset</th><th>Qty</th><th>Avg</th><th>Value</th><th>P&amp;L</th></tr></thead>
+   <tbody id="holdings"><tr><td colspan="5" style="color:var(--mut)">No holdings yet — buy something!</td></tr></tbody></table></div>
+   <button class="reset" id="resetBtn" style="margin-top:12px">Reset to $100,000</button>
+  </div>
+
+  <div class="card" style="margin-top:12px"><h3>Trade History</h3><div id="history" style="font-size:13px;color:var(--mut)">No trades yet.</div></div>
+ </section>
+</div>
+
+<nav class="mobile">
+ <button data-v="markets">Markets</button><button data-v="trade" class="on">Trade</button><button data-v="portfolio">Portfolio</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const ASSETS=[
+ {s:'BTC',n:'Bitcoin',c:'#f7931a'},{s:'ETH',n:'Ethereum',c:'#627eea'},
+ {s:'SOL',n:'Solana',c:'#14f195'},{s:'XRP',n:'XRP',c:'#25a4e9'},
+ {s:'DOGE',n:'Dogecoin',c:'#c2a633'},{s:'ADA',n:'Cardano',c:'#3468d1'},
+ {s:'LINK',n:'Chainlink',c:'#2a5ada'},{s:'AVAX',n:'Avalanche',c:'#e84142'}];
+let prices={},stats={},candles=[],sel='BTC',side='buy',gran=3600,cType='candle';
+let S=JSON.parse(localStorage.getItem('wavetrade')||'null')||
+ {cash:100000,hold:{},hist:[],yn:{yes:0,no:0,yesCost:0,noCost:0},yesPrice:38};
+const $=id=>document.getElementById(id);
+const fmt=v=>'$'+Number(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtP=v=>v>=100?fmt(v):'$'+Number(v).toFixed(v>=1?3:5);
+function save(){localStorage.setItem('wavetrade',JSON.stringify(S))}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+
+function renderAssets(){
+ $('assets').innerHTML=ASSETS.map(a=>{const p=prices[a.s],st=stats[a.s];
+  const ch=st&&st.open?((p-st.open)/st.open*100):0;
+  return `<button class="asset ${a.s===sel?'sel':''}" onclick="selectAsset('${a.s}')">
+   <span class="coin" style="background:${a.c}">${a.s[0]}</span>
+   <span><b>${a.s}</b><small>${a.n}</small></span>
+   <span class="pr"><b>${p?fmtP(p):'—'}</b><small class="${ch>=0?'up':'dn'}">${st?(ch>=0?'▲':'▼')+' '+Math.abs(ch).toFixed(2)+'%':''}</small></span></button>`}).join('');
+}
+window.selectAsset=s=>{sel=s;renderAssets();loadCandles();renderTrade();
+ if(innerWidth<=900)showView('trade')};
+
+async function loadPrices(){
+ try{
+  await Promise.all(ASSETS.map(async a=>{
+   const r=await fetch(`https://api.exchange.coinbase.com/products/${a.s}-USD/ticker`);
+   const j=await r.json(); prices[a.s]=parseFloat(j.price);
+   const r2=await fetch(`https://api.exchange.coinbase.com/products/${a.s}-USD/stats`);
+   const s=await r2.json(); stats[a.s]={open:parseFloat(s.open),high:parseFloat(s.high),low:parseFloat(s.low),vol:parseFloat(s.volume)};
+  }));
+  $('upd').textContent='Live • updated '+new Date().toLocaleTimeString()+' • Coinbase';
+ }catch(e){$('upd').textContent='Price feed error — retrying…'}
+ renderAssets();renderTrade();renderPortfolio();
+}
+async function loadCandles(){
+ try{
+  const r=await fetch(`https://api.exchange.coinbase.com/products/${sel}-USD/candles?granularity=${gran}`);
+  const j=await r.json();
+  candles=j.slice(0,120).reverse().map(c=>({t:c[0],lo:c[1],hi:c[2],o:c[3],c:c[4]}));
+ }catch(e){candles=[]}
+ drawChart();
+}
+function drawChart(){
+ const cv=$('chart'),ctx=cv.getContext('2d');
+ const W=cv.width=cv.offsetWidth*2,H=cv.height=680;ctx.scale(1,1);
+ ctx.clearRect(0,0,W,H);if(!candles.length)return;
+ const pad=70;let mn=Math.min(...candles.map(c=>c.lo)),mx=Math.max(...candles.map(c=>c.hi));
+ const X=i=>pad+i*(W-pad-20)/(candles.length-1),Y=v=>30+(mx-v)/(mx-mn)*(H-80);
+ ctx.strokeStyle='#1f2b42';ctx.fillStyle='#8fa3bd';ctx.font='22px system-ui';
+ for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4,y=Y(v);ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-10,y);ctx.stroke();ctx.fillText(fmtP(v),2,y+6)}
+ if(cType==='line'){
+  ctx.strokeStyle='#f0b90b';ctx.lineWidth=3;ctx.beginPath();
+  candles.forEach((c,i)=>i?ctx.lineTo(X(i),Y(c.c)):ctx.moveTo(X(i),Y(c.c)));ctx.stroke();
+ }else{
+  const bw=Math.max(3,(W-pad)/candles.length*.6);
+  candles.forEach((c,i)=>{const up=c.c>=c.o;ctx.strokeStyle=ctx.fillStyle=up?'#16c784':'#ea3943';ctx.lineWidth=2;
+   ctx.beginPath();ctx.moveTo(X(i),Y(c.hi));ctx.lineTo(X(i),Y(c.lo));ctx.stroke();
+   ctx.fillRect(X(i)-bw/2,Y(Math.max(c.o,c.c)),bw,Math.max(2,Math.abs(Y(c.o)-Y(c.c))))});
+ }
+}
+function equity(){let e=S.cash;
+ for(const s in S.hold)e+=S.hold[s].qty*(prices[s]||S.hold[s].avg);
+ e+=(S.yn.yes*S.yesPrice+S.yn.no*(100-S.yesPrice))/100;return e}
+function renderTrade(){
+ const p=prices[sel],st=stats[sel];
+ $('symTitle').textContent=sel+' / USD';
+ $('bigPrice').textContent=p?fmtP(p):'—';
+ if(st&&p){const ch=(p-st.open)/st.open*100;
+  $('bigChg').textContent=(ch>=0?'▲ ':'▼ ')+Math.abs(ch).toFixed(2)+'% (24h)';
+  $('bigChg').className='chg '+(ch>=0?'up':'dn');
+  $('hi').textContent=fmtP(st.high);$('lo').textContent=fmtP(st.low);
+  $('vol').textContent=st.vol.toLocaleString(undefined,{maximumFractionDigits:0})+' '+sel}
+ $('tPrice').textContent=p?fmtP(p):'—';
+ const amt=parseFloat($('amt').value)||0;
+ $('tQty').textContent=p?(amt/p).toFixed(6)+' '+sel:'—';
+ $('tCash').textContent=fmt(S.cash);
+ const b=$('execBtn');b.textContent=(side==='buy'?'Buy ':'Sell ')+sel;b.className='bigbtn '+side;
+ $('tabBuy').className='buy'+(side==='buy'?' on':'');
+ $('tabSell').className='sell'+(side==='sell'?' on':'');
+ // impeachment
+ $('yesP').textContent=S.yesPrice.toFixed(0)+'¢';
+ $('noP').textContent=(100-S.yesPrice).toFixed(0)+'¢';
+ $('yesBar').style.width=S.yesPrice+'%';
+ const yv=(S.yn.yes*S.yesPrice+S.yn.no*(100-S.yesPrice))/100;
+ $('ynPos').innerHTML=(S.yn.yes||S.yn.no)?
+  `Your position: <b>${S.yn.yes} YES</b> • <b>${S.yn.no} NO</b><br>Value now: <b>${fmt(yv)}</b> • Payout if YES wins: ${fmt(S.yn.yes)} • if NO wins: ${fmt(S.yn.no)}`:'';
+}
+function renderPortfolio(){
+ const e=equity(),pnl=e-100000;
+ $('hEquity').textContent=fmt(e);$('pEquity').textContent=fmt(e);$('pCash').textContent=fmt(S.cash);
+ $('pPnl').innerHTML=`<span class="${pnl>=0?'up':'dn'}">${pnl>=0?'+':''}${fmt(pnl)} (${(pnl/1000).toFixed(2)}%)</span>`;
+ const rows=Object.keys(S.hold).filter(s=>S.hold[s].qty>1e-9).map(s=>{
+  const h=S.hold[s],p=prices[s]||h.avg,v=h.qty*p,pl=v-h.qty*h.avg;
+  return `<tr><td><b>${s}</b></td><td>${h.qty.toFixed(5)}</td><td>${fmtP(h.avg)}</td><td>${fmt(v)}</td>
+  <td class="${pl>=0?'up':'dn'}">${pl>=0?'+':''}${fmt(pl)}</td></tr>`}).join('');
+ $('holdings').innerHTML=rows||'<tr><td colspan="5" style="color:var(--mut)">No holdings yet — buy something!</td></tr>';
+ $('history').innerHTML=S.hist.length?S.hist.slice(0,15).map(h=>
+  `<div class="row"><span>${h.time} • ${h.txt}</span><b>${h.amt}</b></div>`).join(''):'No trades yet.';
+}
+function log(txt,amt){S.hist.unshift({time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),txt,amt})}
+
+$('tabBuy').onclick=()=>{side='buy';renderTrade()};
+$('tabSell').onclick=()=>{side='sell';renderTrade()};
+$('amt').oninput=renderTrade;
+document.querySelectorAll('.pct button').forEach(b=>b.onclick=()=>{
+ const base=side==='buy'?S.cash:((S.hold[sel]?.qty||0)*(prices[sel]||0));
+ $('amt').value=Math.max(0,Math.floor(base*parseInt(b.dataset.p)/100));renderTrade()});
+document.querySelectorAll('.tf button[data-g]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tf button[data-g]').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');gran=parseInt(b.dataset.g);loadCandles()});
+$('chartType').onclick=e=>{cType=cType==='candle'?'line':'candle';
+ e.target.textContent=cType==='candle'?'Candles':'Line';drawChart()};
+
+$('execBtn').onclick=()=>{
+ const p=prices[sel],amt=parseFloat($('amt').value)||0;
+ if(!p||amt<=0)return toast('Enter a valid amount bai');
+ if(side==='buy'){
+  if(amt>S.cash)return toast('Not enough paper cash!');
+  const q=amt/p,h=S.hold[sel]||{qty:0,avg:0};
+  h.avg=(h.avg*h.qty+amt)/(h.qty+q);h.qty+=q;S.hold[sel]=h;S.cash-=amt;
+  log(`BUY ${q.toFixed(5)} ${sel} @ ${fmtP(p)}`,fmt(amt));
+  toast(`✅ Bought ${q.toFixed(5)} ${sel} (paper)`);
+ }else{
+  const h=S.hold[sel];if(!h||h.qty*p<amt-0.01)return toast('Not enough '+sel+' to sell!');
+  const q=amt/p;h.qty-=q;S.cash+=amt;
+  log(`SELL ${q.toFixed(5)} ${sel} @ ${fmtP(p)}`,fmt(amt));
+  toast(`✅ Sold ${q.toFixed(5)} ${sel} (paper)`);
+ }
+ save();renderTrade();renderPortfolio();
+};
+function buyYN(which){
+ const sh=parseInt($('ynShares').value)||0;if(sh<=0)return toast('Enter shares');
+ const price=which==='yes'?S.yesPrice:100-S.yesPrice,cost=sh*price/100;
+ if(cost>S.cash)return toast('Not enough paper cash!');
+ S.cash-=cost;S.yn[which]+=sh;
+ // simulated price impact
+ S.yesPrice=Math.min(95,Math.max(5,S.yesPrice+(which==='yes'?1:-1)*Math.min(3,sh/200)));
+ log(`BUY ${sh} ${which.toUpperCase()} impeachment @ ${price.toFixed(0)}¢`,fmt(cost));
+ save();renderTrade();renderPortfolio();
+ toast(`✅ ${sh} ${which.toUpperCase()} shares (paper, simulated)`);
+}
+$('buyYes').onclick=()=>buyYN('yes');$('buyNo').onclick=()=>buyYN('no');
+$('resetBtn').onclick=()=>{if(confirm('Reset paper account to $100,000?')){
+ S={cash:100000,hold:{},hist:[],yn:{yes:0,no:0},yesPrice:38};save();
+ renderTrade();renderPortfolio();toast('Reset done bai')}};
+
+// simulated impeachment odds drift (news sentiment practice)
+setInterval(()=>{S.yesPrice=Math.min(95,Math.max(5,S.yesPrice+(Math.random()-0.5)*1.2));
+ save();renderTrade();renderPortfolio()},8000);
+
+async function loadNews(){
+ const q=encodeURIComponent('Sara Duterte impeachment');
+ const rss=`https://news.google.com/rss/search?q=${q}&hl=en-PH&gl=PH&ceid=PH:en`;
+ try{
+  const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(rss));
+  const txt=await r.text();
+  const doc=new DOMParser().parseFromString(txt,'text/xml');
+  const items=[...doc.querySelectorAll('item')].slice(0,8);
+  if(!items.length)throw 0;
+  $('news').innerHTML=items.map(i=>{
+   const t=i.querySelector('title')?.textContent||'';
+   const l=i.querySelector('link')?.textContent||'#';
+   const d=i.querySelector('pubDate')?.textContent||'';
+   const src=i.querySelector('source')?.textContent||'';
+   return `<a href="${l}" target="_blank" rel="noopener">${t}<br><small>${src} • ${d?new Date(d).toLocaleDateString():''}</small></a>`}).join('');
+ }catch(e){
+  $('news').innerHTML='<p style="color:var(--mut)">Headlines feed unavailable — use the news links below bai.</p>';
+ }
+}
+function showView(v){
+ document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('show',s.dataset.view===v||innerWidth>900));
+ document.querySelectorAll('nav.mobile button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ if(v==='trade')setTimeout(drawChart,50);
+}
+document.querySelectorAll('nav.mobile button').forEach(b=>b.onclick=()=>showView(b.dataset.v));
+addEventListener('resize',()=>{drawChart();
+ document.querySelectorAll('section[data-view]').forEach(s=>{if(innerWidth>900)s.classList.add('show')})});
+
+renderAssets();renderTrade();renderPortfolio();
+loadPrices();loadCandles();loadNews();
+setInterval(loadPrices,15000);setInterval(loadCandles,60000);setInterval(loadNews,600000);
+</script></body></html>
