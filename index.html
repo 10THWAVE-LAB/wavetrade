@@ -154,6 +154,23 @@ footer{max-width:1500px;margin:4px auto 0;padding:18px 16px 96px;color:var(--mut
  font-size:12.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 footer svg{width:24px;height:24px}
 @media(min-width:901px){footer{padding-bottom:26px}}
+
+/* Full chart + screenshot analyzer */
+#chartCard.full{position:fixed;inset:0;z-index:90;overflow:auto;border-radius:0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#0b1120,#090d16)}
+#chartCard.full canvas#chart{height:calc(100dvh - 300px);min-height:340px}
+#chartCard.full canvas#subChart{height:170px}
+#fsClose{display:none}
+#chartCard.full #fsClose{display:inline-block}
+.drop{border:2px dashed rgba(96,130,190,.45);border-radius:14px;padding:18px;text-align:center;color:var(--mut);cursor:pointer;background:rgba(13,21,38,.55)}
+.drop.over{border-color:var(--acc);color:var(--txt);background:rgba(240,185,11,.08)}
+.drop b{color:var(--txt)}
+#shotPrev{max-width:100%;max-height:340px;border-radius:12px;display:none;margin:12px auto 0;border:1px solid var(--line)}
+.verdict{font-size:30px;font-weight:900;letter-spacing:.02em;text-align:center;margin:8px 0 2px}
+.verdict.buy{color:#16c784}.verdict.sell{color:#ea3943}.verdict.wait{color:#f0b90b}
+.confbar{height:12px;background:#1b2740;border-radius:99px;overflow:hidden;margin:8px 0}
+.confbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0b90b,#16c784);transition:width .5s}
+.sigrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(96,130,190,.14);font-size:14px}
+.sigrow span{color:var(--mut)}
 </style></head><body>
 <header><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0b90b"/><stop offset="1" stop-color="#16c784"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="#0d1526" stroke="rgba(240,185,11,.45)"/><path d="M9 43 Q19 23 29 37 T49 27" fill="none" stroke="url(#lg)" stroke-width="6" stroke-linecap="round"/><path d="M43 18 L51 24 L43 30" fill="none" stroke="#16c784" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="47" width="5" height="8" rx="1.5" fill="#16c784" opacity=".85"/><rect x="24" y="50" width="5" height="5" rx="1.5" fill="#ea3943" opacity=".85"/><rect x="35" y="45" width="5" height="10" rx="1.5" fill="#16c784" opacity=".85"/></svg><span class="wm">Wave<span>Trade</span></span></div><span class="paper">PAPER • NO REAL MONEY</span>
 <button class="wbtn" id="connectBtn">🔐 Login / Connect Wallet</button><div class="hbal"><small>Paper Equity</small><b id="hEquity">$100,000.00</b></div></header>
@@ -189,7 +206,7 @@ footer svg{width:24px;height:24px}
 
  <!-- CENTER: chart + news -->
  <section data-view="trade" class="show">
-  <div class="card">
+  <div class="card" id="chartCard">
    <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
      <span class="coin big" id="symCoin"><img src="assets/icons/btc.png" alt="BTC logo"></span><h2 id="symTitle">BTC / USD</h2><div class="price" id="bigPrice">—</div><div class="chg" id="bigChg"></div>
    </div>
@@ -197,6 +214,8 @@ footer svg{width:24px;height:24px}
      <button data-g="60">1m</button><button data-g="300">5m</button>
      <button data-g="3600" class="on">1H</button><button data-g="21600">6H</button><button data-g="86400">1D</button>
      <button id="chartType">🕯 Candles</button>
+     <button id="fsBtn">⛶ Full Chart</button>
+     <button id="fsClose">✕ Close Full</button>
    </div>
    <div class="tvbar"><span class="lbl">INDICATORS</span>
      <button class="chip" data-ind="ma20">MA 20</button>
@@ -214,6 +233,18 @@ footer svg{width:24px;height:24px}
    <div class="row"><span>24h High</span><b id="hi">—</b></div>
    <div class="row"><span>24h Low</span><b id="lo">—</b></div>
    <div class="row"><span>24h Volume</span><b id="vol">—</b></div>
+  </div>
+
+
+  <div class="card" style="margin-top:12px"><h3>📸 Screenshot Predict — BUY or SELL?</h3>
+   <p style="color:var(--mut);font-size:14px;line-height:1.5">I-upload / i-screenshot ang chart (TradingView, Binance, etc.), i-analyze sa WaveTrade ang trend, green vs red candles, ug momentum — dayon mohatag og <b style="color:var(--txt)">BUY / SELL / WAIT</b> estimate.</p>
+   <div class="drop" id="shotDrop"><b>📷 Tap to upload chart screenshot</b><br><small>or drag &amp; drop image here • PNG / JPG</small></div>
+   <input type="file" id="shotFile" accept="image/*" style="display:none">
+   <img id="shotPrev" alt="Uploaded chart screenshot preview">
+   <div id="shotResult"></div>
+   <button class="bigbtn" id="liveSignalBtn" style="background:#2962ff;color:#fff;margin-top:12px">📊 Predict Current Token (Live Chart)</button>
+   <div id="liveSignal"></div>
+   <div class="safe">⚠️ Estimate ra ni base sa chart pattern / indicators — <b>dili financial advice, dili guaranteed</b>. Practice sa paper trading una bai, ayaw gamit tuition money.</div>
   </div>
 
   <div class="card news" style="margin-top:12px"><h3>📰 Sara Impeachment News</h3>
@@ -409,7 +440,7 @@ function lineSeries(ctx,arr,X,Y,color,width=2.5){ctx.strokeStyle=color;ctx.lineW
  arr.forEach((v,i)=>{if(v==null)return;started?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v));started=true});ctx.stroke()}
 function drawChart(){
  const cv=$('chart'),ctx=cv.getContext('2d');
- const W=cv.width=Math.max(300,cv.offsetWidth*2),H=cv.height=860;
+ const W=cv.width=Math.max(300,cv.offsetWidth*2),H=cv.height=Math.max(420,(cv.offsetHeight||430)*2);
  ctx.clearRect(0,0,W,H);if(!candles.length){drawSub();return}
  const pad=110,bot=IND.vol?150:50;
  let mn=Math.min(...candles.map(c=>c.lo)),mx=Math.max(...candles.map(c=>c.hi));
@@ -472,7 +503,7 @@ function drawSub(){
  const cv=$('subChart');if(!cv)return;
  const show=IND.rsi||IND.macd;cv.style.display=show?'block':'none';
  $('subLabel').style.display=show?'block':'none';if(!show||!candles.length)return;
- const ctx=cv.getContext('2d'),W=cv.width=Math.max(300,cv.offsetWidth*2),H=cv.height=300;
+ const ctx=cv.getContext('2d'),W=cv.width=Math.max(300,cv.offsetWidth*2),H=cv.height=Math.max(220,(cv.offsetHeight||150)*2);
  ctx.clearRect(0,0,W,H);const pad=110,d=closes();
  const X=i=>pad+i*(W-pad-90)/Math.max(1,candles.length-1);
  const panels=[];if(IND.rsi)panels.push('rsi');if(IND.macd)panels.push('macd');
@@ -639,6 +670,120 @@ renderAssets();renderTrade();renderPortfolio();
 loadPrices();loadCandles();loadNews();
 loadSparks();setInterval(loadSparks,300000);
 setInterval(loadPrices,15000);setInterval(loadCandles,60000);setInterval(loadNews,600000);
+
+
+/* ===== Full chart + screenshot / live prediction ===== */
+(function(){
+ const card=$('chartCard');
+ function setFull(on){
+   card.classList.toggle('full',on);
+   document.body.style.overflow=on?'hidden':'';
+   if(on&&card.requestFullscreen){card.requestFullscreen().catch(()=>{})}
+   if(!on&&document.fullscreenElement){document.exitFullscreen().catch(()=>{})}
+   setTimeout(drawChart,80);setTimeout(drawChart,350);
+ }
+ $('fsBtn').onclick=()=>setFull(true);
+ $('fsClose').onclick=()=>setFull(false);
+ document.addEventListener('fullscreenchange',()=>{
+   if(!document.fullscreenElement&&card.classList.contains('full')){
+     card.classList.remove('full');document.body.style.overflow='';setTimeout(drawChart,80);}
+ });
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&card.classList.contains('full'))setFull(false)});
+
+ function verdictHTML(score,rows,title){
+   const v=score>22?['BUY','buy','🟢']:score<-22?['SELL','sell','🔴']:['WAIT','wait','🟡'];
+   const conf=Math.min(92,Math.round(48+Math.abs(score)*0.48));
+   return `<div class="verdict ${v[1]}">${v[2]} ${v[0]}</div>
+    <div style="text-align:center;color:var(--mut);font-size:13px">${title} • confidence ≈ <b style="color:var(--txt)">${conf}%</b> • score ${score>0?'+':''}${Math.round(score)}</div>
+    <div class="confbar"><i style="width:${conf}%"></i></div>`+
+    rows.map(r=>`<div class="sigrow"><span>${r[0]}</span><b class="${r[2]||''}">${r[1]}</b></div>`).join('');
+ }
+
+ /* --- screenshot analysis: trend slope + green/red candle balance + recent momentum --- */
+ function analyzeImage(img){
+   const maxW=760,scale=Math.min(1,maxW/img.naturalWidth);
+   const W=Math.max(80,Math.round(img.naturalWidth*scale)),
+         H=Math.max(80,Math.round(img.naturalHeight*scale));
+   const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+   const ctx=cv.getContext('2d');ctx.drawImage(img,0,0,W,H);
+   let data;try{data=ctx.getImageData(0,0,W,H).data}catch(e){return null}
+   let green=0,red=0,greenR=0,redR=0;
+   const colY=new Float64Array(W),colN=new Float64Array(W);
+   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+     const i=(y*W+x)*4,r=data[i],g=data[i+1],b=data[i+2];
+     const isG=g>90&&g>r+28&&g>b+18, isR=r>110&&r>g+38&&r>b+28;
+     if(isG){green++;if(x>W*0.72)greenR++}
+     if(isR){red++;if(x>W*0.72)redR++}
+     if(isG||isR){colY[x]+=y;colN[x]++}
+   }
+   const colored=green+red;
+   if(colored<W*H*0.0015)return{error:'Walay klarong green/red candles nakita bai — sulayi og mas klaro nga chart screenshot (candles visible).'};
+   const seg=(a,b)=>{let sy=0,sn=0;for(let x=Math.floor(W*a);x<W*b;x++){sy+=colY[x];sn+=colN[x]}return sn?sy/sn:null};
+   const yL=seg(0.05,0.35),yR=seg(0.65,0.98);
+   const trend=(yL!=null&&yR!=null)?(yL-yR)/H:0; // + = price rising (y up)
+   const balance=(green-red)/colored;
+   const recent=(greenR+redR)?(greenR-redR)/(greenR+redR):0;
+   const score=Math.max(-100,Math.min(100,trend*260+balance*34+recent*30));
+   const gp=Math.round(green/colored*100);
+   return{score,rows:[
+     ['Trend (left → right)',trend>0.03?'↗ Rising':trend<-0.03?'↘ Falling':'→ Sideways',trend>0.03?'up':trend<-0.03?'dn':''],
+     ['Green candles',gp+'%',gp>=50?'up':'dn'],
+     ['Red candles',(100-gp)+'%',gp<50?'dn':'up'],
+     ['Recent momentum (right side)',recent>0.15?'🟢 Buyers kusog':recent<-0.15?'🔴 Sellers kusog':'⚖️ Balanced',recent>0.15?'up':recent<-0.15?'dn':''],
+   ]};
+ }
+ function handleFile(file){
+   if(!file||!/^image\//.test(file.type))return toast('Image screenshot lang bai 📸');
+   const url=URL.createObjectURL(file),img=new Image();
+   img.onload=()=>{
+     const prev=$('shotPrev');prev.src=url;prev.style.display='block';
+     const res=analyzeImage(img);
+     $('shotResult').innerHTML=!res?'<p style="color:var(--mut)">Dili ma-read ang image bai, sulayi lain.</p>'
+       :res.error?`<p style="color:#f0b90b;margin-top:10px">${res.error}</p>`
+       :verdictHTML(res.score,res.rows,'Screenshot prediction');
+     if(res&&!res.error)toast('📸 Screenshot analyzed bai');
+   };
+   img.onerror=()=>toast('Dili ma-open ang image bai');
+   img.src=url;
+ }
+ const drop=$('shotDrop'),fileIn=$('shotFile');
+ drop.onclick=()=>fileIn.click();
+ fileIn.onchange=()=>handleFile(fileIn.files[0]);
+ ['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+ ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+ drop.addEventListener('drop',e=>handleFile(e.dataTransfer.files[0]));
+ document.addEventListener('paste',e=>{
+   const f=[...(e.clipboardData?.files||[])].find(f=>/^image\//.test(f.type));
+   if(f)handleFile(f);
+ });
+
+ /* --- live signal from real candles + indicators --- */
+ $('liveSignalBtn').onclick=()=>{
+   if(!candles||candles.length<55)return toast('Loading chart pa bai, huwat gamay…');
+   const d=closes(),last=d[d.length-1];
+   const ma20=smaArr(d,20).at(-1),ma50=smaArr(d,50).at(-1),ema=emaArr(d,20).at(-1);
+   const rsi=rsiArr(d).filter(v=>v!=null).at(-1);
+   const mac=macdArr(d),mLast=mac.m.filter(v=>v!=null).at(-1),sLast=mac.sig.filter(v=>v!=null).at(-1);
+   const mom=(last-d[d.length-11])/d[d.length-11]*100;
+   let score=0;const rows=[];
+   const add=(label,ok,pts,txt)=>{score+=ok?pts:-pts;rows.push([label,txt,ok?'up':'dn'])};
+   add('Price vs MA 20',last>ma20,16,(last>ma20?'Above':'Below')+' MA20');
+   add('MA20 vs MA50 trend',ma20>ma50,18,ma20>ma50?'↗ Uptrend':'↘ Downtrend');
+   add('Price vs EMA 20',last>ema,10,(last>ema?'Above':'Below')+' EMA20');
+   add('MACD',mLast>sLast,16,mLast>sLast?'Bullish':'Bearish');
+   add('Momentum (10 candles)',mom>0,14,(mom>0?'+':'')+mom.toFixed(2)+'%');
+   // RSI: oversold bounce vs overbought caution
+   let rsiPts=0,rsiTxt='Neutral '+rsi.toFixed(0);
+   if(rsi<30){rsiPts=14;rsiTxt='Oversold '+rsi.toFixed(0)+' (possible bounce)'}
+   else if(rsi>70){rsiPts=-14;rsiTxt='Overbought '+rsi.toFixed(0)+' (amping)'}
+   else if(rsi>=55){rsiPts=6;rsiTxt='Bullish '+rsi.toFixed(0)}
+   else if(rsi<=45){rsiPts=-6;rsiTxt='Bearish '+rsi.toFixed(0)}
+   score+=rsiPts;rows.push(['RSI 14',rsiTxt,rsiPts>0?'up':rsiPts<0?'dn':'']);
+   score=Math.max(-100,Math.min(100,score));
+   $('liveSignal').innerHTML=verdictHTML(score,rows,sel+'/USD live signal');
+   toast('📊 '+sel+' signal ready bai');
+ };
+})();
 
 /* ===== Wallet login: MetaMask (EVM) + Phantom (Solana / EVM) =====
    Read-only: address + balance only. No transactions, no signing of
